@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Music</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+  background:#121212;
+  color:white;
+}
+
+/* HEADER */
+.header{
+  padding:15px;
+}
+
+.tabs{
+  display:flex;
+  gap:10px;
+}
+
+.tab{
+  padding:8px 15px;
+  border-radius:20px;
+  background:#2a2a2a;
+}
+
+.tab.active{
+  background:#1db954;
+  color:black;
+}
+
+/* GRID PLAYLIST */
+.grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  padding:15px;
+}
+
+.card{
+  background:#1e1e1e;
+  border-radius:10px;
+  display:flex;
+  align-items:center;
+  overflow:hidden;
+}
+
+.card img{
+  width:60px;
+  height:60px;
+  object-fit:cover;
+}
+
+.card span{
+  padding:10px;
+  font-size:14px;
+}
+
+/* SECTION TITLE */
+.section{
+  padding:15px;
+  font-size:22px;
+  font-weight:bold;
+}
+
+/* SONG LIST */
+.song{
+  display:flex;
+  align-items:center;
+  padding:10px 15px;
+}
+
+.song img{
+  width:55px;
+  height:55px;
+  border-radius:5px;
+  margin-right:10px;
+}
+
+.song-info{
+  flex:1;
+}
+
+.song-title{
+  font-weight:bold;
+}
+
+.song-artist{
+  font-size:13px;
+  color:#aaa;
+}
+
+/* MINI PLAYER */
+.player{
+  position:fixed;
+  bottom:60px;
+  left:10px;
+  right:10px;
+  background:#2a2a2a;
+  border-radius:10px;
+  padding:10px;
+  display:flex;
+  align-items:center;
+}
+
+.player img{
+  width:45px;
+  height:45px;
+  border-radius:5px;
+  margin-right:10px;
+}
+
+.play-btn{
+  background:#1db954;
+  border:none;
+  color:black;
+  padding:8px 12px;
+  border-radius:50%;
+  cursor:pointer;
+}
+
+/* NAVBAR */
+.navbar{
+  position:fixed;
+  bottom:0;
+  width:100%;
+  background:#000;
+  display:flex;
+  justify-content:space-around;
+  padding:10px 0;
+  font-size:13px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+  <div class="tabs">
+    <div class="tab active">Semua</div>
+    <div class="tab">Musik</div>
+    <div class="tab">Podcast</div>
+  </div>
+</div>
+
+<!-- PLAYLIST GRID -->
+<div class="grid">
+
+  <div class="card">
+    <img src="https://picsum.photos/200?1">
+    <span>Nadin Amizah full ♡</span>
+  </div>
+
+  <div class="card">
+    <img src="https://picsum.photos/200?2">
+    <span>Our playlist</span>
+  </div>
+
+  <div class="card">
+    <img src="https://picsum.photos/200?3">
+    <span>Radio Musik</span>
+  </div>
+
+  <div class="card">
+    <img src="https://picsum.photos/200?4">
+    <span>Love, let's talk</span>
+  </div>
+
+</div>
+
+<div class="section">
+Sering kamu putar baru-baru ini
+</div>
+
+<!-- SONG LIST -->
+<div class="song" onclick="playSong('music1.mp3','Kekal','Nadin Amizah','https://picsum.photos/200?5')">
+  <img src="https://picsum.photos/200?5">
+  <div class="song-info">
+    <div class="song-title">Kekal</div>
+    <div class="song-artist">Nadin Amizah</div>
+  </div>
+</div>
+
+<div class="song" onclick="playSong('music2.mp3','Melangitkanmu','Ghea Indrawari','https://picsum.photos/200?6')">
+  <img src="https://picsum.photos/200?6">
+  <div class="song-info">
+    <div class="song-title">Melangitkanmu</div>
+    <div class="song-artist">Ghea Indrawari</div>
+  </div>
+</div>
+
+<!-- AUDIO -->
+<audio id="audio"></audio>
+
+<!-- MINI PLAYER -->
+<div class="player">
+  <img id="cover" src="https://picsum.photos/200">
+  <div style="flex:1">
+    <div id="title">Belum ada lagu</div>
+    <div id="artist" style="font-size:12px;color:#aaa;">-</div>
+  </div>
+  <button class="play-btn" onclick="togglePlay()">▶</button>
+</div>
+
+<!-- NAVBAR -->
+<div class="navbar">
+  <div>Home</div>
+  <div>Cari</div>
+  <div>Koleksi</div>
+  <div>Premium</div>
+</div>
+
+<script>
+const audio = document.getElementById("audio");
+const title = document.getElementById("title");
+const artist = document.getElementById("artist");
+const cover = document.getElementById("cover");
+
+function playSong(src,t,a,img){
+  audio.src = src;
+  title.textContent = t;
+  artist.textContent = a;
+  cover.src = img;
+  audio.play();
+}
+
+function togglePlay(){
+  if(audio.paused){
+    audio.play();
+  }else{
+    audio.pause();
+  }
+}
+</script>
+
+</body>
+</html>
